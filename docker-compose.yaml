@@ -3,6 +3,8 @@ services:
     image: mongo:8.2
     container_name: todo-db
     restart: unless-stopped
+    networks:
+      - todo
     ports:
       - ${MONGO_PORT}:27017
     environment:
@@ -12,5 +14,26 @@ services:
     volumes:
       - todo-data:/data/db
 
+  todo-api:
+    image: teangchandalen/tcdl:todo-api
+    container_name: todo-api
+    restart: unless-stopped
+    networks:
+      - todo
+    depends_on:
+      - todo-db
+    ports:
+      - 3000:3000
+    environment:
+      MONGO_USERNAME: ${MONGO_USERNAME}
+      MONGO_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_HOST: todo-db
+      MONGO_PORT: ${MONGO_PORT}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+
 volumes:
   todo-data:
+
+networks:
+  todo:
