@@ -1,6 +1,6 @@
 services:
   todo-db:
-    image: mongo:8.3.4
+    image: mongo:8.2
     container_name: todo-db
     restart: unless-stopped
     networks:
